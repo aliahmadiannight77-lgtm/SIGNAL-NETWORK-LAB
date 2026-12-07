@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070c14">
+  <meta name="description" content="Transparent IP lookup, location estimates and network diagnostics.">
+  <title>Signal — Network Intelligence</title>
+  <link rel="preload" as="image" href="/assets/connection-mark.webp">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/features.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<main class="app" id="home">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Signal home">
+      <span class="brand-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2.4-6.5 5.2 13L17 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".35"/></svg></span>
+      <span class="brand-copy"><strong>SIGNAL</strong><small>NETWORK INTELLIGENCE</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a id="navTools" href="#tools"></a>
+      <a id="navApi" href="#api"></a>
+      <a id="navSettings" href="#settings"></a>
+    </nav>
+    <div class="top-actions">
+      <div class="top-meta"><i></i><span id="liveLabel"></span></div>
+      <div class="language-control">
+        <span class="sr-only" id="languageLabel"></span>
+        <div class="language-picker">
+          <button id="languageButton" class="language-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-labelledby="languageLabel languageCurrent">
+            <span id="languageFlag" class="language-flag" aria-hidden="true"></span>
+            <span id="languageCurrent"></span>
+            <span class="language-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div id="languageMenu" class="language-menu" role="menu" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" id="heroEyebrow"></p>
+        <h1><span id="homeTitle"></span><br><span id="homeAccent" class="headline-accent"></span></h1>
+        <p class="lede" id="homeDescription"></p>
+        <div class="hero-actions"><a class="hero-link" href="#lookupForm"><span aria-hidden="true">↓</span><span id="heroAction"></span></a><span class="hero-separator"></span><span class="hero-privacy" id="heroPrivacy"></span></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <img class="hero-image" id="heroImage" src="/assets/connection-mark.webp" alt="">
+        <div class="hero-chip"><span class="chip-pulse"></span><span id="heroChip"></span></div>
+      </div>
+    </section>
+
+    <section class="lookup-panel panel" aria-labelledby="lookupTitle">
+      <div class="section-title lookup-title-row"><div><p class="eyebrow" id="lookupEyebrow"></p><h2 id="lookupTitle"></h2></div><span class="section-tag" id="lookupTag">IPv4 · IPv6 · DNS</span></div>
+      <form id="lookupForm" class="lookup-form">
+        <label class="sr-only" id="lookupInputLabel" for="lookupInput"></label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="lookupInput" type="search" inputmode="url" autocomplete="url" maxlength="255" required>
+        <button id="lookupButton" class="primary" type="submit"></button>
+        <button id="myIpButton" class="secondary" type="button"><span aria-hidden="true">◎</span></button>
+      </form>
+      <p class="data-notice" id="lookupNotice"></p>
+      <p class="inline-status" id="lookupStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="lookupResults" class="lookup-results" aria-labelledby="lookupResultsTitle" hidden>
+      <div class="results-header"><div><p class="eyebrow" id="resultsEyebrow"></p><h2 id="lookupResultsTitle"></h2></div><span id="lookupProvider" class="provider-pill"></span></div>
+      <div class="results-dashboard">
+        <article class="result-panel security-summary" aria-labelledby="securitySummaryTitle">
+          <div class="panel-kicker"><span class="panel-icon red-icon" aria-hidden="true">⌾</span><span id="securitySummaryEyebrow"></span></div>
+          <h3 id="securitySummaryTitle"></h3>
+          <p id="securitySummaryStatus" class="summary-status"></p>
+          <div class="coverage-block">
+            <div class="coverage-label"><span id="signalCoverageTitle"></span><strong id="signalCoverage"></strong></div>
+            <div id="signalCoverageMeter" class="coverage-meter" role="img"><span></span></div>
+            <small id="signalCoverageNote"></small>
+          </div>
+          <p id="securitySummaryText" class="panel-copy"></p>
+        </article>
+
+        <section id="mapPanel" class="result-panel map-panel" aria-labelledby="mapTitle" hidden>
+          <div class="panel-heading"><div><p class="eyebrow" id="mapEyebrow"></p><h3 id="mapTitle"></h3></div><span class="map-badge" aria-hidden="true">⌖</span></div>
+          <canvas id="worldMap" role="img"></canvas>
+          <div class="map-legend"><span><i></i><span id="mapLegendText"></span></span><span id="mapCoordinateBadge" dir="ltr"></span></div>
+          <p class="map-note" id="mapNote"></p>
+          <p class="map-credit" id="mapCredit"></p>
+        </section>
+
+        <article class="result-panel signals-panel" aria-labelledby="signalsTitle">
+          <div class="panel-kicker"><span class="panel-icon blue-icon" aria-hidden="true">◈</span><span id="signalsEyebrow"></span></div>
+          <h3 id="signalsTitle"></h3>
+          <div id="signalRows" class="signal-list"></div>
+          <div class="signal-footnote" id="riskGuidance"></div>
+        </article>
+      </div>
+
+      <section class="detail-panel result-panel" aria-labelledby="detailsTitle">
+        <div class="detail-heading"><div><p class="eyebrow" id="detailsEyebrow"></p><h3 id="detailsTitle"></h3></div><span class="detail-mark" aria-hidden="true">⌘</span></div>
+        <div id="lookupCards" class="cards"></div>
+      </section>
+
+      <details id="dnsPanel" class="dns-panel result-panel" hidden>
+        <summary id="dnsTitle"></summary>
+        <div id="dnsRecords" class="dns-grid"></div>
+      </details>
+    </section>
+
+    <section id="tools" class="content-section" aria-labelledby="toolsTitle">
+      <div class="section-title"><div><p class="eyebrow" id="toolsEyebrow"></p><h2 id="toolsTitle"></h2></div><span class="section-tag" id="toolsTag">LIVE NETWORK TESTS</span></div>
+      <div class="tools-grid">
+        <article class="tool-card panel diagnostics-card">
+          <div class="tool-topline"><div class="tool-icon icon-blue" aria-hidden="true">⌁</div><span class="tool-index">01 / 03</span></div>
+          <h3 id="diagnosticsTitle"></h3>
+          <p id="diagnosticsDescription"></p>
+          <button id="diagnosticsButton" class="tool-action" type="button"></button>
+          <p id="diagnosticsStatus" class="tool-status" role="status" aria-live="polite"></p>
+          <div id="diagnosticsResults" class="mini-results" hidden></div>
+          <div id="diagnosticsChart" class="chart-shell" hidden></div>
+        </article>
+        <article class="tool-card panel dns-card">
+          <div class="tool-topline"><div class="tool-icon icon-teal" aria-hidden="true">⌘</div><span class="tool-index">02 / 03</span></div>
+          <h3 id="dnsToolTitle"></h3>
+          <p id="dnsToolDescription"></p>
+          <button id="dnsToolButton" class="tool-action" type="button"></button>
+          <p id="dnsToolStatus" class="tool-status" role="status" aria-live="polite"></p>
+          <div id="dnsToolResults" class="mini-results dns-grid" hidden></div>
+        </article>
+        <article class="tool-card panel speed-card">
+          <div class="tool-topline"><div class="tool-icon icon-violet" aria-hidden="true">↗</div><span class="tool-index">03 / 03</span></div>
+          <h3 id="speedTitle"></h3>
+          <p id="speedDescription"></p>
+          <p class="data-notice compact" id="speedNotice"></p>
+          <button id="speedButton" class="tool-action" type="button"></button>
+          <p id="speedStatus" class="tool-status" role="status" aria-live="polite"></p>
+          <div id="speedResults" class="mini-results" hidden></div>
+          <div id="speedChart" class="speed-chart" hidden></div>
+          <div id="speedLatencyChart" class="chart-shell" hidden></div>
+          <p id="speedCaveat" class="tool-caveat"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sharePanel" class="share-panel panel" aria-labelledby="shareTitle">
+      <div class="share-copy">
+        <p class="eyebrow" id="shareEyebrow"></p>
+        <h2 id="shareTitle"></h2>
+        <p id="shareDescription"></p>
+        <p class="data-notice compact" id="shareNotice"></p>
+      </div>
+      <div class="share-actions">
+        <label class="location-optin"><input id="includePreciseLocation" type="checkbox"><span><strong id="gpsLead"></strong> <span id="gpsBody"></span></span></label>
+        <p id="privacyHint" class="privacy-hint"></p>
+        <button id="shareReportButton" class="primary" type="button"></button>
+        <p id="shareStatus" class="tool-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="education-section panel" aria-labelledby="educationTitle">
+      <div class="section-title"><h2 id="educationTitle"></h2><span class="section-tag">SIGNAL GUIDE</span></div>
+      <div class="education-grid">
+        <article><span>01</span><p id="educationApprox"></p></article>
+        <article><span>02</span><p id="educationVpn"></p></article>
+        <article><span>03</span><p id="educationIp"></p></article>
+      </div>
+    </section>
+
+    <section id="api" class="api-section panel" aria-labelledby="apiTitle">
+      <div class="section-title"><h2 id="apiTitle"></h2><span class="section-tag">WORKER API</span></div>
+      <p id="apiDescription"></p>
+      <div class="api-list"><code id="apiLookup"></code><code id="apiDns"></code><code id="apiNetwork"></code><code id="apiPing"></code><code id="apiSpeed"></code></div>
+      <p class="api-source" id="apiProvider"></p>
+    </section>
+
+    <section id="settings" class="settings-section panel" aria-labelledby="settingsTitle">
+      <div class="section-title"><h2 id="settingsTitle"></h2><span class="section-tag">PREFERENCES</span></div>
+      <p id="settingsText"></p>
+    </section>
+
+    <section id="report" class="report panel" aria-labelledby="reportHeading" hidden>
+      <div class="report-head"><div><p class="eyebrow" id="reportEyebrow"></p><h2 id="reportHeading"></h2></div><span id="timestamp"></span></div>
+      <div id="cards" class="cards"></div>
+      <div class="report-tools">
+        <div class="tools">
+          <button id="copy" class="tool-btn" type="button"><span aria-hidden="true">▣</span><span id="copyLabel"></span></button>
+          <button id="download" class="tool-btn" type="button"><span aria-hidden="true">↓</span><span id="downloadLabel"></span></button>
+        </div>
+        <div id="delivery" class="delivery"><i></i><span id="deliveryLabel"></span></div>
+      </div>
+    </section>
+
+    <footer class="bottom"><span>SIGNAL / NETWORK INTELLIGENCE</span><span id="footerMeta"></span></footer>
+  </div>
+</main>
+</body>
+</html>

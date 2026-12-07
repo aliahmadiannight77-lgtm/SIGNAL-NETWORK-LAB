@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Track information-security controls for the consent-based connection report.",
+  "statuses": ["implemented", "partial", "planned"],
+  "note": "This manifest documents and tracks controls; it does not activate a control by itself.",
+  "layers": [
+    {
+      "id": 1,
+      "key": "consent_gate",
+      "name": "رضایت پیش از ارسال",
+      "status": "partial",
+      "current": "صفحه قبل از ارسال توضیح می‌دهد و ارسال فقط با کلیک بازدیدکننده آغاز می‌شود.",
+      "nextStep": "در صورت نیاز، رسید رضایت سمت سرور و نسخه متن رضایت ثبت شود؛ بدون ذخیره داده اضافه."
+    },
+    {
+      "id": 2,
+      "key": "purpose_and_notice",
+      "name": "شفافیت هدف و گیرنده‌ها",
+      "status": "implemented",
+      "current": "صفحه داده‌های گزارش، ارسال مشروط تلگرام و ماندگاری پیام تلگرام را اعلام می‌کند.",
+      "nextStep": "متن رضایت را هم‌زمان با هر تغییر در داده‌های گزارش به‌روز نگه دارید."
+    },
+    {
+      "id": 3,
+      "key": "data_minimization",
+      "name": "کمینه‌سازی داده",
+      "status": "partial",
+      "current": "گزارش برای اتصال طراحی شده، اما IP عمومی و متادیتای شبکه همچنان داده حساس‌اند.",
+      "nextStep": "هر فیلد گزارش را بازبینی و فیلدهای غیرضروری را حذف کنید."
+    },
+    {
+      "id": 4,
+      "key": "precise_location_opt_in",
+      "name": "مکان دقیق اختیاری",
+      "status": "implemented",
+      "current": "GPS خاموش است و فقط پس از انتخاب گزینه و اجازه مرورگر ارسال می‌شود.",
+      "nextStep": "هرگز مختصات دقیق را بدون انتخاب و مجوز صریح اضافه نکنید."
+    },
+    {
+      "id": 5,
+      "key": "retention_and_history",
+      "name": "نگهداری و سابقه IP",
+      "status": "implemented",
+      "current": "سابقه بازدید برای تشخیص IP ثابت/پویا ذخیره نمی‌شود؛ از یک بازدید، ثبات IP نامشخص است.",
+      "nextStep": "اگر ذخیره‌سازی تاریخی خواسته شد، پیش از آن دوره نگهداری و رضایت جداگانه تعریف کنید."
+    },
+    {
+      "id": 6,
+      "key": "vpn_and_location_confidence",
+      "name": "درجه اطمینان مکان و VPN",
+      "status": "implemented",
+      "current": "مکان IP تقریبی است و VPN/هاستینگ فقط از نام ASN حدس زده می‌شود؛ نتیجه قطعی نیست.",
+      "nextStep": "نتیجه را همیشه به‌عنوان نشانه احتمالی نمایش دهید، نه تشخیص قطعی."
+    },
+    {
+      "id": 7,
+      "key": "route_and_method_allowlist",
+      "name": "محدودسازی مسیر و روش درخواست",
+      "status": "implemented",
+      "current": "API فقط مسیرهای مشخص و روش GET یا POST موردنیاز را می‌پذیرد.",
+      "nextStep": "هر مسیر یا روش جدید را فقط با دلیل مشخص اضافه کنید."
+    },
+    {
+      "id": 8,
+      "key": "content_type_and_schema",
+      "name": "اعتبارسنجی نوع محتوا و ساختار",
+      "status": "partial",
+      "current": "JSON تجزیه و فیلدهای شناخته‌شده پاک‌سازی می‌شوند؛ Content-Type و ساختار ریشه به‌طور کامل enforce نمی‌شوند.",
+      "nextStep": "فقط application/json و schema دقیق فیلدهای مجاز را قبول کنید."
+    },
+    {
+      "id": 9,
+      "key": "request_size_limit",
+      "name": "سقف اندازه درخواست",
+      "status": "implemented",
+      "current": "بدنه درخواست API به 2048 بایت محدود است.",
+      "nextStep": "هر افزایش سقف را با نیاز واقعی و آزمون اندازه توجیه کنید."
+    },
+    {
+      "id": 10,
+      "key": "field_validation",
+      "name": "اعتبارسنجی و محدودسازی مقادیر",
+      "status": "implemented",
+      "current": "طول رشته‌ها، مختصات، دقت GPS، RTT و مقادیر عددی محدود می‌شوند.",
+      "nextStep": "برای هر فیلد تازه، نوع، بازه و مقدار جایگزین تعریف کنید."
+    },
+    {
+      "id": 11,
+      "key": "trusted_edge_metadata",
+      "name": "منبع متادیتای شبکه",
+      "status": "partial",
+      "current": "IP و متادیتا از Cloudflare می‌آیند؛ اجرای محلی ممکن است بعضی فیلدها را نداشته باشد.",
+      "nextStep": "به هدرهای ارسالی کاربر به‌عنوان منبع IP اعتماد نکنید؛ فقط هدرهای Cloudflare را در مسیر پروکسی‌شده بپذیرید."
+    },
+    {
+      "id": 12,
+      "key": "output_encoding",
+      "name": "کدگذاری خروجی و جلوگیری از تزریق",
+      "status": "implemented",
+      "current": "مقادیر پویا پیش از قرارگیری در HTML ویجت تلگرام escape می‌شوند و پیام متنی parse mode ندارد.",
+      "nextStep": "برای هر قالب خروجی تازه، کدگذاری متناسب با همان قالب را اعمال کنید."
+    },
+    {
+      "id": 13,
+      "key": "secret_management",
+      "name": "مدیریت Secretها",
+      "status": "implemented",
+      "current": "توکن بات و شناسه چت در Cloudflare Secret هستند، نه در کد یا فایل تنظیمات.",
+      "nextStep": "توکن افشاشده را فوراً rotate و Secret قدیمی را حذف کنید."
+    },
+    {
+      "id": 14,
+      "key": "telegram_recipient_boundary",
+      "name": "محدودسازی مقصد تلگرام",
+      "status": "partial",
+      "current": "Worker فقط به TELEGRAM_CHAT_ID تنظیم‌شده پیام می‌فرستد؛ تغییر مقصد با تغییر Secret ممکن است.",
+      "nextStep": "تغییر مقصد را محدود به مالک پروژه کنید و پس از تغییر، Secretها را بازبینی کنید."
+    },
+    {
+      "id": 15,
+      "key": "outbound_egress",
+      "name": "کنترل ارتباط خروجی",
+      "status": "partial",
+      "current": "کد فقط برای ارسال گزارش به Telegram Bot API درخواست خروجی دارد، اما محدودیت egress در سطح پلتفرم تعریف نشده.",
+      "nextStep": "مقصد خروجی را به دامنه Telegram API محدود و تغییرات خروجی را بازبینی کنید."
+    },
+    {
+      "id": 16,
+      "key": "sensitive_logging",
+      "name": "حفاظت از لاگ‌ها",
+      "status": "partial",
+      "current": "کد IP و GPS خام را در console.log نمی‌نویسد؛ لاگ‌های پلتفرم و تلگرام تحت سیاست‌های خودشان‌اند.",
+      "nextStep": "دسترسی، مدت نگهداری و حذف لاگ‌های پلتفرم و چت تلگرام را مشخص کنید."
+    },
+    {
+      "id": 17,
+      "key": "cache_controls",
+      "name": "جلوگیری از cache شدن داده حساس",
+      "status": "implemented",
+      "current": "پاسخ گزارش و endpoint پینگ Cache-Control: no-store دارند.",
+      "nextStep": "برای هر endpoint داده‌دار، سیاست no-store را نگه دارید."
+    },
+    {
+      "id": 18,
+      "key": "transport_and_browser_headers",
+      "name": "امنیت انتقال و مرورگر",
+      "status": "partial",
+      "current": "سایت روی HTTPS در Cloudflare اجرا می‌شود و JSON nosniff دارد؛ CSP و چند هدر مرورگر برای HTML تنظیم نشده‌اند.",
+      "nextStep": "CSP، Referrer-Policy، frame-ancestors و Permissions-Policy را با توجه به GPS و اسکریپت‌های inline تنظیم کنید."
+    },
+    {
+      "id": 19,
+      "key": "rate_limiting_and_abuse",
+      "name": "محدودسازی نرخ و سوءاستفاده",
+      "status": "planned",
+      "current": "محدودیت نرخ برای گزارش یا پینگ تعریف نشده است.",
+      "nextStep": "Rate Limit را برای API رضایت و ارسال تلگرام طراحی کنید؛ بدون ثبت غیرضروری IP در دیتابیس."
+    },
+    {
+      "id": 20,
+      "key": "operations_and_incident_response",
+      "name": "عملیات، چرخش کلید و رخداد امنیتی",
+      "status": "partial",
+      "current": "Secretها در Cloudflare هستند؛ روند مکتوب چرخش دوره‌ای، پاسخ به افشا و پاک‌سازی پیام‌ها وجود ندارد.",
+      "nextStep": "رویه چرخش توکن، گزارش افشا، حذف Secret و پاک‌سازی داده‌های تلگرام را مستند کنید."
+    }
+  ]
+}
