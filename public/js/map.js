@@ -27,7 +27,7 @@ export async function createWorldMap(canvas) {
 
   function drawGrid() {
     const { width, height } = currentSize;
-    context.strokeStyle = "#5c92ae2b";
+    context.strokeStyle = "#789aaa38";
     context.lineWidth = 1;
     for (let longitude = -150; longitude <= 180; longitude += 30) {
       const [x1, y1] = project(longitude, -80);
@@ -45,14 +45,14 @@ export async function createWorldMap(canvas) {
       context.lineTo(x2, y2);
       context.stroke();
     }
-    context.strokeStyle = "#6aaac533";
+    context.strokeStyle = "#7397ac66";
     context.strokeRect(4, 4, width - 8, height - 8);
   }
 
   function drawLand() {
     if (!world?.features) return;
-    context.fillStyle = "#15364a";
-    context.strokeStyle = "#2e5b70";
+    context.fillStyle = "#d2e1e4";
+    context.strokeStyle = "#8ba8ae";
     context.lineWidth = 0.7;
     for (const feature of world.features) {
       const geometry = feature.geometry;
@@ -114,8 +114,8 @@ export async function createWorldMap(canvas) {
     currentSize = { width: bounds.width, height: bounds.height, scale };
     context.setTransform(scale, 0, 0, scale, 0, 0);
     const gradient = context.createLinearGradient(0, 0, bounds.width, bounds.height);
-    gradient.addColorStop(0, "#0c2232");
-    gradient.addColorStop(1, "#081623");
+    gradient.addColorStop(0, "#eaf4f7");
+    gradient.addColorStop(1, "#dcebf0");
     context.fillStyle = gradient;
     context.fillRect(0, 0, bounds.width, bounds.height);
     drawGrid();
